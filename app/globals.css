@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0f0a;
+  --bg-secondary: #111a11;
+  --bg-card: #162016;
+  --accent-green: #4a7c4a;
+  --accent-lime: #8bc34a;
+  --text-primary: #e8f5e8;
+  --text-secondary: #7a9e7a;
+  --text-muted: #3d5c3d;
+  --reaction-hot: #ff6b35;
+  --reaction-empathy: #7eb8f7;
+  --reaction-meme: #ffd166;
+  --border: rgba(74, 124, 74, 0.2);
+}
+
+body {
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/bamboo-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.08;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 25%,
+    rgba(74, 124, 74, 0.08) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}

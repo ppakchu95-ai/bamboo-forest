@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /confessions/{id} {
+      allow read: if resource.data.isDeleted == false
+                  && resource.data.expiresAt > request.time;
+      allow create: if request.resource.data.text is string
+                    && request.resource.data.text.size() > 0
+                    && request.resource.data.text.size() <= 200
+                    && request.resource.data.isDeleted == false;
+      allow update: if request.resource.data.diff(resource.data)
+                      .affectedKeys().hasOnly(['reactions', 'hotScore', 'reportCount']);
+    }
+    match /reactions/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.composedText is string
+                    && request.resource.data.composedText.size() > 0;
+    }
+  }
+}
