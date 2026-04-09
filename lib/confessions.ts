@@ -17,7 +17,6 @@ import { db } from './firebase';
 import { Confession, ReactionCount } from '@/types';
 
 const CONFESSIONS_COL = 'confessions';
-const PAGE_SIZE = 10;
 
 function docToConfession(docSnap: DocumentSnapshot): Confession {
   const data = docSnap.data()!;
